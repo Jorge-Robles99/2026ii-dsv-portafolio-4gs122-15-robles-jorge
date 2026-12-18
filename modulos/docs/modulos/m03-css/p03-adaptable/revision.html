@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' https://fonts.googleapis.com;
+                 font-src https://fonts.gstatic.com;
+                 img-src 'self';
+                 media-src 'self';
+                 object-src 'self';
+                 frame-src 'self' https://www.openstreetmap.org;
+                 base-uri 'self';
+                 form-action 'self'">
+  <meta name="description" content="Informe de revisión de seguridad y calidad del sitio de la Clínica Veterinaria ConSentidos.">
+  <meta name="author" content="Jorge Robles">
+  <title>Informe de revisión | Clínica Veterinaria ConSentidos</title>
+  <link rel="icon" href="assets/img/logo-consentidos.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/consentidos.css">
+  <link rel="stylesheet" href="assets/css/tema.css">
+  <link rel="stylesheet" href="assets/css/maquetacion.css">
+  <link rel="stylesheet" href="assets/css/adaptable.css">
+  <script src="assets/js/componentes.js" defer></script>
+</head>
+
+<body>
+  <a href="#contenido">Saltar al contenido</a>
+
+  <header id="inicio">
+    <img src="assets/img/logo-consentidos.svg" alt="" width="64" height="64">
+    <hgroup>
+      <h1>Informe de revisión</h1>
+      <p>Seguridad y calidad del sitio</p>
+    </hgroup>
+    <p>
+      Jorge Robles<br>
+      4GS122-15
+    </p>
+    <a class="urgencias" href="tel:+5079980000">Urgencias 24 h</a>
+  </header>
+
+  <nav aria-label="Navegación del sitio">
+    <h2>El sitio</h2>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="componentes.html">Guía de componentes</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="cita.html">Solicitar cita</a></li>
+      <li><a href="paginas/test.html">Página de prueba</a></li>
+    </ul>
+  </nav>
+
+  <main id="contenido">
+    <p>
+      Revisión del sitio completo, hecha el
+      <time datetime="2026-12-02">2 de diciembre de 2026</time>. Se
+      comprobaron las seis páginas publicadas y este informe (actualizado el
+      <time datetime="2026-12-02">2 de diciembre de 2026</time>).
+    </p>
+
+    <section id="csp">
+      <h2>Política de seguridad de contenidos</h2>
+      <p>
+        Todas las páginas declaran la misma política en una etiqueta
+        <code>meta</code>. Se empezó por <code>default-src 'self'</code> y se
+        abrió cada directiva solo cuando la consola mostró un recurso legítimo
+        bloqueado.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-directivas">
+        <table>
+          <caption id="cap-directivas">Directivas de la política y por qué están</caption>
+          <thead>
+            <tr>
+              <th scope="col">Directiva</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Por qué</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>default-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Regla por defecto: solo recursos del propio sitio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>script-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Los dos scripts del sitio son archivos propios. No se permite código en línea.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>style-src</code></th>
+              <td><code>'self' https://fonts.googleapis.com</code></td>
+              <td>La hoja de estilos importa la tipografía desde Google Fonts.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>font-src</code></th>
+              <td><code>https://fonts.gstatic.com</code></td>
+              <td>Es el servidor desde el que Google entrega los archivos de la fuente.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>img-src</code></th>
+              <td><code>'self'</code></td>
+              <td>Las imágenes vectoriales y de portada están en <code>assets/</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>media-src</code></th>
+              <td><code>'self'</code></td>
+              <td>El audio, el video y los subtítulos se sirven desde <code>assets/media/</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>object-src</code></th>
+              <td><code>'self'</code></td>
+              <td>El documento PDF incrustado se carga desde <code>assets/docs/</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>frame-src</code></th>
+              <td><code>'self' https://www.openstreetmap.org</code></td>
+              <td>Permite incrustar la página auxiliar propia y el mapa de OpenStreetMap.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>base-uri</code></th>
+              <td><code>'self'</code></td>
+              <td>Restringe la etiqueta <code>&lt;base&gt;</code> al propio origen del sitio.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>form-action</code></th>
+              <td><code>'self'</code></td>
+              <td>Limita el destino de envío de formularios al propio origen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        La directiva <code>frame-ancestors</code> no surte efecto dentro de una
+        etiqueta <code>&lt;meta http-equiv="Content-Security-Policy"&gt;</code>;
+        solo aplica cuando se envía como cabecera HTTP desde el servidor (por
+        ejemplo, con <code>Header set Content-Security-Policy ...</code> en
+        Apache). Como GitHub Pages no permite configurar cabeceras HTTP
+        personalizadas, <code>frame-ancestors</code> no queda activa en el sitio
+        publicado.
+      </p>
+    </section>
+
+    <section id="verificacion">
+      <h2>Verificación de seguridad y calidad</h2>
+      <div tabindex="0" role="region" aria-labelledby="cap-verificacion">
+        <table>
+          <caption id="cap-verificacion">Resultados de la revisión en las siete páginas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Comprobación</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Observación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Validación W3C (7 páginas)</th>
+              <td>Cumple</td>
+              <td>Sin errores en ninguna de las siete páginas.</td>
+            </tr>
+            <tr>
+              <th scope="row">Navegación con teclado</th>
+              <td>Cumple</td>
+              <td>El primer foco es «Saltar al contenido» y el foco permanece visible.</td>
+            </tr>
+            <tr>
+              <th scope="row">Lighthouse Accesibilidad</th>
+              <td>Cumple (&ge; 90)</td>
+              <td>Todas las páginas alcanzan puntuaciones iguales o superiores a 90 tras añadir <code>aria-label</code> al <code>&lt;object&gt;</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Enlaces <code>target="_blank"</code></th>
+              <td>Cumple</td>
+              <td>Llevan <code>rel="noopener noreferrer"</code> y avisan en el texto del enlace.</td>
+            </tr>
+            <tr>
+              <th scope="row">Elementos <code>&lt;iframe&gt;</code></th>
+              <td>Cumple</td>
+              <td>Todos incluyen <code>title</code>, y el externo añade <code>sandbox="allow-scripts"</code> y <code>referrerpolicy="no-referrer"</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Política CSP en consola</th>
+              <td>Cumple</td>
+              <td>En las páginas publicadas no se bloquean recursos legítimos del sitio.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        En la demostración de <code>cita.html</code> se comprobó que al
+        eliminar el atributo <code>required</code> del campo de correo en el
+        inspector o modificar el <code>value</code> del campo
+        <code>hidden</code> antes de enviar, el navegador permite despachar el
+        formulario con esos valores alterados. Esto confirma que la validación
+        en el cliente mejora la usabilidad, pero nunca sustituye la validación
+        y el control de integridad en el servidor.
+      </p>
+    </section>
+  </main>
+
+  <aside>
+    <h2>Horario de atención</h2>
+    <p>
+      Lunes a viernes de 8:00 a. m. a 6:00 p. m.<br>
+      Sábados de 8:00 a. m. a 12:00 m.<br>
+      Urgencias: las 24 horas por teléfono.
+    </p>
+  </aside>
+
+  <footer>
+    <address>
+      <strong>Clínica Veterinaria ConSentidos</strong><br>
+      Avenida Central, Santiago de Veraguas, Panamá<br>
+      <a href="tel:+5079980000">+507 998-0000</a> |
+      <a href="mailto:citas@consentidos.example">citas@consentidos.example</a>
+    </address>
+    <p>
+      Última actualización:
+      <time datetime="2026-12-02">2 de diciembre de 2026</time>.
+    </p>
+    <p><a href="#inicio">Volver arriba</a></p>
+    <p>
+      <small>
+        &copy; 2026 Clínica Veterinaria ConSentidos. Proyecto académico del
+        curso Desarrollo de Software V, Universidad Tecnológica de Panamá,
+        Centro Regional de Veraguas. Los datos de contacto son ficticios.
+      </small>
+    </p>
+  </footer>
+</body>
+</html>
